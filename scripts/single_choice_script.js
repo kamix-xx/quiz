@@ -1,4 +1,5 @@
 document.getElementById("total-q-count").innerText = allQuestions.length;
+let quiz_name = document.getElementsByName("quiz-name")[0].id;
 
 let currentSessionQuestions = [];
 let currentQuestionIndex = 0;
@@ -18,12 +19,12 @@ function shuffle(array) {
 
 // Inicjalizacja lub pobranie puli indeksów z localStorage
 function getQuestionPool() {
-    let pool = localStorage.getItem("quiz_question_pool");
+    let pool = localStorage.getItem(quiz_name);
     if (!pool) {
         // Jeśli nie ma puli, twórz tablicę indeksów [0, 1, 2, ..., N] i tasuj ją całą
         let indices = Array.from({length: allQuestions.length}, (_, i) => i);
         pool = shuffle(indices);
-        localStorage.setItem("quiz_question_pool", JSON.stringify(pool));
+        localStorage.setItem(quiz_name, JSON.stringify(pool));
     } else {
         pool = JSON.parse(pool);
     }
@@ -41,7 +42,7 @@ function updatePoolInfo() {
 
 // Resetowanie ręczne całej puli
 document.getElementById("reset-pool-btn").addEventListener("click", () => {
-    localStorage.removeItem("quiz_question_pool");
+    localStorage.removeItem(quiz_name);
     updatePoolInfo();
     alert("Pula została zresetowana i przetasowana na nowo!");
 });
@@ -74,7 +75,7 @@ function startQuiz() {
 
     // Usuwamy wybrane pytania z głównej puli w localStorage
     pool = pool.slice(sessionIndices.length);
-    localStorage.setItem("quiz_question_pool", JSON.stringify(pool));
+    localStorage.setItem(quiz_name, JSON.stringify(pool));
 
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
