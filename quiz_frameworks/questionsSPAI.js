@@ -969,7 +969,7 @@ const allQuestions = [
             "Cookie zajmuje za dużo miejsca w przeglądarce"
         ],
         "correct": [1],
-        "explanation": "Wskazówka: pomyśl co może zrobić atakujący który wstrzyknął &lt;script> na stronie",
+        "explanation": "Wskazówka: pomyśl co może zrobić atakujący który wstrzyknął &lt;scripts> na stronie",
     },
     {
         "question": "[PK 6/6] Które z poniższych jest WBUDOWANE w Express (od wersji 4.16) i NIE wymaga osobnej instalacji z npm?",
