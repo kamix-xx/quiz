@@ -1474,7 +1474,7 @@ const allQuestions = [
         correct: 1
     },
     {
-        question: "Jaka deklaracja przestrzeni nazw (namespace) jest standardowo dodawana w znaczniku <html> szablonu Thymeleaf?",
+        question: "Jaka deklaracja przestrzeni nazw (namespace) jest standardowo dodawana w znaczniku &lt;html> szablonu Thymeleaf?",
         options: [
             "xmlns:th=\"http://www.thymeleaf.org\"",
             "xmlns:spring=\"http://www.springframework.org/tags\"",
@@ -2656,6 +2656,669 @@ const allQuestions = [
             "Starter spring-boot-starter-data-rest oraz właściwość spring.jpa.sql-update=enabled"
         ],
         correct: 0
+    },
+
+
+    // Testy:
+    {
+        question: "Metoda Stream.empty():",
+        options: [
+            "tworzy pusty strumień",
+            "zwraca null",
+            "sprawdza czy strumień jest pusty"
+        ],
+        correct: 0
+    },
+    {
+        question: "Operacja pośrednia na strumieniu:",
+        options: [
+            "zawsze kończy łańcuch przetwarzania strumienia",
+            "nie może zwrócić pustego strumienia",
+            "może poprzedzać operację terminalną"
+        ],
+        correct: 2
+    },
+    {
+        question: "W plikach XML atrybut xmlns:",
+        options: [
+            "deklaruje używaną w dokumencie przestrzeń nazw",
+            "wstawia inny plik XML w miejscu wywołania",
+            "mapuje dane XML na obiekty Java"
+        ],
+        correct: 0
+    },
+    {
+        question: "Server TCP/IP tworzy obiekt klasy java.net.ServerSocket w celu:",
+        options: [
+            "zamiany go na ServerSocketChannel",
+            "nasłuchiwania połączeń",
+            "zapisania adresu IP klienta"
+        ],
+        correct: 1
+    },
+    {
+        question: "Po nawiązaniu połączenia TCP/IP z klientem serwer może obsługiwać jego żądania w trybie nieblokującym używając:",
+        options: [
+            "java.nio.channels.SocketChannel",
+            "java.nio.channels.DatagramChannel",
+            "java.net.ServerSocket"
+        ],
+        correct: 0
+    },
+    {
+        question: "Adnotacja biblioteki Lombok @RequiredArgsConstructor:",
+        options: [
+            "zawsze utworzy konstruktor",
+            "wyklucza użycie @Setter",
+            "dotyczy pól klasy oznaczonych private final"
+        ],
+        correct: 2
+    },
+    {
+        question: "W Thymeleaf Expression Language dostęp do zmiennych modelu zapewnia wyrażenie:",
+        options: [
+            "~{...}",
+            "@{...}",
+            "${...}"
+        ],
+        correct: 2
+    },
+    {
+        question: "Używając biblioteki JUnit Jupiter, test do wykonania definiuje się za pomocą:",
+        options: [
+            "wyłącznie dedykowanych adnotacji",
+            "asercji, czyli metod z grupy assert..",
+            "asumpcji, czyli metody z grupy assume..."
+        ],
+        correct: 1
+    },
+    {
+        question: "Używając biblioteki Hibernate operacje zapisu do bazy danych realizuje się za pomocą obiektu klasy:",
+        options: [
+            "SessionFactory",
+            "Session",
+            "Configuration"
+        ],
+        correct: 1
+    },
+    {
+        question: "W Spring Framework Dependency Injection (DI) służy do zarządzania:",
+        options: [
+            "kontekstem aplikacji",
+            "bibliotekami zewnętrznymi",
+            "zależnościami pomiędzy komponentami (beans) aplikacji"
+        ],
+        correct: 2
+    },
+    {
+        question: "Przekształcanie obiektu Java do formatu zewnętrznego (np. XML, JSON) to:",
+        options: [
+            "unmarshalling",
+            "marshalling",
+            "parsowanie"
+        ],
+        correct: 1
+    },
+    {
+        question: "RetentionPolicy.SOURCE oznacza, że adnotacja:",
+        options: [
+            "zostanie usunięta przez kompilator",
+            "jest dostępna w runtime",
+            "jest zapisana w pliku .class"
+        ],
+        correct: 0
+    },
+    {
+        question: "Prefiks atrybutów w szablonach Thymeleaf to:",
+        options: [
+            "tf:",
+            "this:",
+            "th:"
+        ],
+        correct: 2
+    },
+    {
+        question: "Wywołanie Stream.empty() zwraca:",
+        options: [
+            "pusty strumień",
+            "null",
+            "true lub false"
+        ],
+        correct: 0
+    },
+    {
+        question: "Czy interfejsy mogą być elementami strumienia?",
+        options: [
+            "tak",
+            "nie",
+            "zależy to od wersji JDK"
+        ],
+        correct: 0
+    },
+    {
+        question: "distinct jest operacją strumieniową:",
+        options: [
+            "pośrednią",
+            "terminalną",
+            "bezpośrednią"
+        ],
+        correct: 0
+    },
+    {
+        question: "Gniazdo połączeniowe TCP/IP to:",
+        options: [
+            "Socket",
+            "URLConnection",
+            "InetSocketAddress"
+        ],
+        correct: 0
+    },
+    {
+        question: "Pakiet java.nio obejmuje klasy realizujące:",
+        options: [
+            "nieblokujące wejście wyjście",
+            "nowe interfejsy sieciowe",
+            "szyfrowanie transmisji TCP/IP"
+        ],
+        correct: 0
+    },
+    {
+        question: "W Hibernate wygenerowanie wielu obiektów SessionFactory na podstawie pojedynczej konfiguracji jest:",
+        options: [
+            "niemożliwe",
+            "niezalecane",
+            "zawsze konieczne"
+        ],
+        correct: 1
+    },
+    {
+        question: "Bean w Spring Framework to:",
+        options: [
+            "każdy obiekt w kontenerze",
+            "synonim @Component",
+            "prototyp"
+        ],
+        correct: 0
+    },
+
+    // --- GRUPA B ---
+    {
+        question: "Czy obiekty typu enum mogą być elementami strumienia?",
+        options: [
+            "tak",
+            "nie",
+            "zależy to od wersji JDK"
+        ],
+        correct: 0
+    },
+    {
+        question: "Używając metody Stream.of(...) nie można wygenerować strumienia:",
+        options: [
+            "pustego",
+            "z elementami typu int",
+            "jednoelementowego"
+        ],
+        correct: 1
+    },
+    {
+        question: "Gniazdo nasłuchujące serwera TCP/IP to:",
+        options: [
+            "InetSocketAddress",
+            "DatagramSocket",
+            "ServerSocket"
+        ],
+        correct: 2
+    },
+    {
+        question: "Budowanie obiektu Java z formatu zewnętrznego (np. XML, JSON) to:",
+        options: [
+            "unmarshalling",
+            "marshalling",
+            "parsowanie"
+        ],
+        correct: 0
+    },
+    {
+        question: "W Hibernate sesja:",
+        options: [
+            "musi zawierać jedną transakcję",
+            "może zawierać wiele transakcji",
+            "odbywa się wewnątrz transakcji"
+        ],
+        correct: 1
+    },
+    {
+        question: "Atrybut Thymeleaf th:each oznacza:",
+        options: [
+            "iterację",
+            "instrukcję warunkową",
+            "przetwarzanie strumienia"
+        ],
+        correct: 0
+    },
+    {
+        question: "Klasa Channel z pakietu java.nio.channels definiuje tylko operacje:",
+        options: [
+            "jednokierunkowe nieblokujące",
+            "dwukierunkowe blokujące",
+            "wejścia i wyjścia"
+        ],
+        correct: 2
+    },
+    {
+        question: "Do pól klasy typu private można wstrzykiwać zależności:",
+        options: [
+            "tylko przez setter (Setter Injection)",
+            "tylko przez konstruktor (Constructor Injection)",
+            "zarówno przez setter, jak i konstruktor"
+        ],
+        correct: 2
+    },
+    {
+        question: "RetentionPolicy.CLASS oznacza, że adnotacja:",
+        options: [
+            "zostanie usunięta przez kompilator",
+            "jest dostępna w runtime",
+            "jest zapisana w pliku .class"
+        ],
+        correct: 2
+    },
+    {
+        question: "allMatch jest operacją strumieniową:",
+        options: [
+            "pośrednią",
+            "terminalną",
+            "bezpośrednią"
+        ],
+        correct: 1
+    },
+    {
+        question: "Filtry Spring Security działają w kontekście:",
+        options: [
+            "aplikacji",
+            "servlet-a",
+            "kontrolera"
+        ],
+        correct: 1
+    },
+    {
+        question: "Interfejsem bazowym dla wszystkich repozytoriów Spring Data JPA jest:",
+        options: [
+            "Repository&lt;T, ID>",
+            "CrudRepository&lt;T, ID>",
+            "JpaRepository&lt;T>"
+        ],
+        correct: 0
+    },
+    {
+        question: "Query by Example jest częścią:",
+        options: [
+            "Spring Data JPA",
+            "Hibernate",
+            "JDBC"
+        ],
+        correct: 0
+    },
+    {
+        question: "Proces sprawdzania prawa dostępu do zasobu to:",
+        options: [
+            "autentykacja",
+            "uwierzytelnianie",
+            "autoryzacja"
+        ],
+        correct: 2
+    },
+    {
+        question: "W architekturze MVC mapowanie żądań http nie może odbyć się na podstawie:",
+        options: [
+            "typu danych wejściowych",
+            "parametrów żądania",
+            "wersji API JVM"
+        ],
+        correct: 2
+    },
+    {
+        question: "Do pobierania danych z żądania http nie służy adnotacja:",
+        options: [
+            "@ModelAttribute",
+            "@RequestMapping",
+            "@RequestParam"
+        ],
+        correct: 1
+    },
+    {
+        question: "Adnotacja @RequestMapping:",
+        options: [
+            "może zastąpić @GetMapping",
+            "nie może określić typu mediów",
+            "może przekierować żądanie"
+        ],
+        correct: 0
+    },
+    {
+        question: "Metoda JpaRepository sprawdzająca, czy encja o podanej wartości pola email istnieje to:",
+        options: [
+            "boolean emailExists(String email)",
+            "User existsByEmail(String email)",
+            "boolean existsByEmail(String email)"
+        ],
+        correct: 2
+    },
+    {
+        question: "Adnotacja @NoRepositoryBean zapobiega generowaniu komponentu na podstawie:",
+        options: [
+            "interfejsu",
+            "klasy",
+            "rekordu"
+        ],
+        correct: 0
+    },
+    {
+        question: "Wzorzec Repository:",
+        options: [
+            "wyklucza użycie SQL",
+            "wyklucza użycie wzorca DAO",
+            "wyklucza konieczność posługiwania się inną logiką niż domenową"
+        ],
+        correct: 2
+    },
+
+    // --- GRUPA B ---
+    {
+        question: "Wzorzec projektowy DAO jest używany:",
+        options: [
+            "wyłącznie z JDBC",
+            "wyłącznie z JPA",
+            "w celu oddzielenia logiki biznesowej i dostępu do danych"
+        ],
+        correct: 2
+    },
+    {
+        question: "Metoda JpaRepository zliczająca encje, dla których pole active jest true to:",
+        options: [
+            "long countByActiveTrue()",
+            "long countByActiveIsTrue()",
+            "long countByTrueActive()"
+        ],
+        correct: 0
+    },
+    {
+        question: "Proces potwierdzania tożsamości użytkownika to:",
+        options: [
+            "logowanie",
+            "uwierzytelnianie",
+            "autoryzacja"
+        ],
+        correct: 1
+    },
+    {
+        question: "Konteksty kontrolera architektury MVC i filtrów Spring Security:",
+        options: [
+            "nigdy się nie pokrywają",
+            "zawsze się pokrywają",
+            "są wzajemnie wstrzykiwane"
+        ],
+        correct: 0
+    },
+    {
+        question: "Metoda JpaRepository usuwająca encje, których pole status ma określoną wartość to:",
+        options: [
+            "long deleteIfStatus(String status)",
+            "long deleteByStatus(String status)",
+            "long removeIfStatus(String status)"
+        ],
+        correct: 1
+    },
+    {
+        question: "Adnotację @RestController można zastąpić adnotacjami:",
+        options: [
+            "@Controller + @ResponseBody",
+            "@Controller + @ServiceBody",
+            "@Controller + @GetBody"
+        ],
+        correct: 0
+    },
+    {
+        question: "W klasie oznaczonej adnotacją @Configuration można używać adnotacji:",
+        options: [
+            "@Bean",
+            "@Component",
+            "@ComponentScan"
+        ],
+        correct: 0
+    },
+    {
+        question: "W architekturze MVC front kontroler:",
+        options: [
+            "wykonuje wszystkie żądania http",
+            "przekierowuje żądania http",
+            "zawsze korzysta z szablonów widoków"
+        ],
+        correct: 1
+    },
+    {
+        question: "Metoda CRUD Iterable&lt;T> findAll():",
+        options: [
+            "może zwrócić tablicę obiektów",
+            "gwarantuje zwracany typ",
+            "nie może zwrócić null"
+        ],
+        correct: 1
+    },
+    {
+        question: "W Spring Security FilterChainProxy umożliwia:",
+        options: [
+            "zbudowanie własnego łańcucha filtrów",
+            "buforowanie odpowiedzi filtrów",
+            "buforowanie żądań http"
+        ],
+        correct: 0
+    },
+    {
+        question: "Proces sprawdzania prawa dostępu do zasobu to:",
+        options: [
+            "autoryzacja",
+            "uwierzytelniania",
+            "autentykacja"
+        ],
+        correct: 0
+    },
+    {
+        question: "Filtr Spring Security:",
+        options: [
+            "może wygenerować odpowiedź http",
+            "nie może wygenerować odpowiedzi http",
+            "działa tylko po wywołaniu kontrolera"
+        ],
+        correct: 0
+    },
+    {
+        question: "Do metod CRUD nie należy:",
+        options: [
+            "create",
+            "read",
+            "upsert"
+        ],
+        correct: 2
+    },
+    {
+        question: "Kolejność filtrów w łańcuchu Spring Security:",
+        options: [
+            "nigdy nie wpływa na jego działanie",
+            "zawsze wpływa na jego działanie",
+            "może wpływać na jego działanie"
+        ],
+        correct: 2
+    },
+    {
+        question: "Klasa oznaczona adnotacją @SpringBootApplication:",
+        options: [
+            "jest komponentem framework-a Spring",
+            "jest klasą konfiguracyjną framework-a Spring",
+            "jest statyczna"
+        ],
+        correct: 1
+    },
+    {
+        question: "Adnotacja @ControllerAdvice:",
+        options: [
+            "jest specjalizacją @RestControllerAdvice",
+            "pozwala obsługiwać wyjątki Java w klasie, która jest nią oznaczona",
+            "pozwala obsługiwać wyjątki http w klasie, która jest nią oznaczona"
+        ],
+        correct: 0
+    },
+    {
+        question: "Przekazywanie fragmentu ścieżki jako danych do kontrolera zapewnia adnotacja:",
+        options: [
+            "@RequestParam",
+            "@RequestHeader",
+            "@PathVariable"
+        ],
+        correct: 2
+    },
+    {
+        question: "W Spring Security ExceptionTranslationFilter służy do:",
+        options: [
+            "przekształcania wyjątków",
+            "przekierowywania wyjątków",
+            "generowania odpowiedzi http"
+        ],
+        correct: 0
+    },
+    {
+        question: "W Spring Data JpaRepository to:",
+        options: [
+            "klasa",
+            "interfejs",
+            "typ wyliczeniowy"
+        ],
+        correct: 1
+    },
+    {
+        question: "Metoda repozytorium Optional<T> findById(ID id):",
+        options: [
+            "może zwrócić null",
+            "zawsze zwraca obiekt Java",
+            "jest asynchroniczna"
+        ],
+        correct: 1
+    },
+
+    // --- GRUPA B ---
+    {
+        question: "W łańcuchu Spring Security transformer to:",
+        options: [
+            "kontroler",
+            "servlet",
+            "filtr"
+        ],
+        correct: 2
+    },
+    {
+        question: "Proces potwierdzania tożsamości użytkownika to:",
+        options: [
+            "logowane",
+            "autoryzacja",
+            "uwierzytelnianie"
+        ],
+        correct: 2
+    },
+    {
+        question: "W architekturze MVC Model jest dostępny w kontekście:",
+        options: [
+            "servlet-a",
+            "tylko aplikacji",
+            "tylko front kontrolera"
+        ],
+        correct: 0
+    },
+    {
+        question: "Adnotacja @RequestMapping:",
+        options: [
+            "może zastąpić @GetMapping",
+            "nie może określić typu mediów",
+            "może przekierować żądanie"
+        ],
+        correct: 0
+    },
+    {
+        question: "W Spring Security obiekt DelegatingFilterProxy służy do:",
+        options: [
+            "definicji pamięci podręcznej filtra",
+            "definicji logiki filtra za pomocą serwisu",
+            "definicji logiki filtra za pomocą bean-a"
+        ],
+        correct: 2
+    },
+    {
+        question: "Adnotacji @Component używamy:",
+        options: [
+            "w klasie konfiguracyjnej",
+            "do oznaczenia klasy konfiguracyjnej",
+            "do oznaczenia klasy komponentu"
+        ],
+        correct: 2
+    },
+    {
+        question: "Metoda repozytorium Iterable<T> findAll():",
+        options: [
+            "może zwrócić tablicę obiektów",
+            "gwarantuje zwracany typ",
+            "nie może zwrócić null"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wzorzec Repository opiera się na:",
+        options: [
+            "encjach modelowych",
+            "języku SQL",
+            "obiektach DAO"
+        ],
+        correct: 0
+    },
+    {
+        question: "Spring Data jest:",
+        options: [
+            "implementacją Java Hibernate",
+            "implementacją Java JPA",
+            "niezależny od Java Hibernate"
+        ],
+        correct: 2
+    },
+    {
+        question: "Mapowanie obiektowo relacyjne jest dostępne w:",
+        options: [
+            "JPA",
+            "JDBC",
+            "JPA i JDBC"
+        ],
+        correct: 0
     }
 
 ];
+
+const categoryRanges = [
+    {name: "Wykład 1 - Adnotacje", start: 0, end: 20},
+    {name: "Wykład 2 - Strumienie", start: 20, end: 40},
+    {name: "Wykład 3 - XML", start: 40, end: 60},
+    {name: "Wykład 4 - TCP/IP", start: 60, end: 80},
+    {name: "Wykład 5 - Lombok", start: 80, end: 100},
+    {name: "Wykład 6 - JUnit", start: 100, end: 120},
+    {name: "Wykład 7 - i18n", start: 120, end: 140},
+    {name: "Wykład 8 - Thymeleaf", start: 140, end: 160},
+    {name: "Wykład 9 - Hibernate", start: 160, end: 180},
+    {name: "Wykład 10 - Spring 1/2", start: 180, end: 200},
+    {name: "Wykład 11 - Spring 2/2", start: 200, end: 216},
+    {name: "Wykład 12 - Spring MVC", start: 216, end: 231},
+    {name: "Wykład 13 - Spring Security", start: 231, end: 246},
+    {name: "Wykład 14 - Spring Data JPA", start: 246, end: 266},
+    {name: "Testy z poprzednich lat", start: 266, end: allQuestions.length}
+];
+
+categoryRanges.forEach(cat => {
+    for (let i = cat.start; i < cat.end; i++) {
+        if (allQuestions[i]) allQuestions[i].category = cat.name;
+    }
+});

@@ -5,6 +5,7 @@ let currentSessionQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let hasAnswered = false;
+let selectedCategory = "ALL"; // Wybrana kategoria
 
 // Funkcja tasująca
 function shuffle(array) {
@@ -17,11 +18,39 @@ function shuffle(array) {
     return array;
 }
 
+// Generowanie przycisków kategorii
+function renderCategoryButtons() {
+    const container = document.getElementById("category-buttons");
+    if (!container) return;
+
+    const categories = ["ALL", ...new Set(allQuestions.map(q => q.category).filter(Boolean))];
+    container.innerHTML = "";
+
+    categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.innerText = cat === "ALL" ? "Wszystkie kategorie" : cat;
+        btn.style.padding = "8px 14px";
+        btn.style.borderRadius = "8px";
+        btn.style.border = "2px solid var(--primary)";
+        btn.style.cursor = "pointer";
+        btn.style.fontWeight = "600";
+        btn.style.backgroundColor = selectedCategory === cat ? "var(--primary)" : "#fff";
+        btn.style.color = selectedCategory === cat ? "#fff" : "var(--primary)";
+
+        btn.addEventListener("click", () => {
+            selectedCategory = cat;
+            renderCategoryButtons();
+            updatePoolInfo();
+        });
+
+        container.appendChild(btn);
+    });
+}
+
 // Inicjalizacja lub pobranie puli indeksów z localStorage
 function getQuestionPool() {
     let pool = localStorage.getItem(quiz_name);
     if (!pool) {
-        // Jeśli nie ma puli, twórz tablicę indeksów [0, 1, 2, ..., N] i tasuj ją całą
         let indices = Array.from({length: allQuestions.length}, (_, i) => i);
         pool = shuffle(indices);
         localStorage.setItem(quiz_name, JSON.stringify(pool));
@@ -31,13 +60,20 @@ function getQuestionPool() {
     return pool;
 }
 
-// Aktualizacja tekstu informacyjnego w menu głównym
-function updatePoolInfo() {
+// Zwraca indeksy z puli pasujące do wybranej kategorii
+function getFilteredPool() {
     const pool = getQuestionPool();
-    const mess = `W puli pozostało jeszcze ${pool.length} pytań, których nie widziałeś.`;
+    if (selectedCategory === "ALL") return pool;
+    return pool.filter(index => allQuestions[index].category === selectedCategory);
+}
+
+// Aktualizacja tekstu informacyjnego
+function updatePoolInfo() {
+    const filteredPool = getFilteredPool();
+    const catLabel = selectedCategory === "ALL" ? "w całej puli" : `w kategorii "${selectedCategory}"`;
+    const mess = `Pozostało ${filteredPool.length} pytań ${catLabel}, których jeszcze nie widziałeś.`;
     document.getElementById("pool-info").innerText = mess;
     document.getElementById("pool-info2").innerText = mess;
-
 }
 
 // Resetowanie ręczne całej puli
@@ -51,7 +87,8 @@ document.getElementById("start-btn").addEventListener("click", startQuiz);
 document.getElementById("next-btn").addEventListener("click", nextQuestion);
 document.getElementById("restart-btn").addEventListener("click", startQuiz);
 
-// Wywołanie przy starcie strony
+// Inicjalizacja przy starcie strony
+renderCategoryButtons();
 updatePoolInfo();
 
 function startQuiz() {
@@ -59,22 +96,27 @@ function startQuiz() {
     currentQuestionIndex = 0;
 
     let pool = getQuestionPool();
+    let filteredPool = getFilteredPool();
 
-    // Jeśli pula jest pusta (przeszliśmy przez wszystkie), generujemy nową
-    if (pool.length === 0) {
-        let indices = Array.from({length: allQuestions.length}, (_, i) => i);
-        pool = shuffle(indices);
-        alert("Gratulacje! Przeszedłeś przez wszystkie pytania. Pula została przetasowana na nowo!");
+    // Jeśli w wybranej kategorii skończyły się pytania, uzupełnij je z powrotem do puli
+    if (filteredPool.length === 0) {
+        const categoryIndices = allQuestions
+            .map((q, i) => ({ q, i }))
+            .filter(item => selectedCategory === "ALL" || item.q.category === selectedCategory)
+            .map(item => item.i);
+
+        pool = shuffle([...pool, ...categoryIndices]);
+        localStorage.setItem(quiz_name, JSON.stringify(pool));
+        filteredPool = getFilteredPool();
+        alert("Przeszedłeś wszystkie pytania z tej kategorii! Pula dla niej została odświeżona.");
     }
 
-    // Bierzemy maksymalnie 20 pytań z puli
-    let sessionIndices = pool.slice(0, 20);
-
-    // Mapujemy wybrane indeksy na faktyczne obiekty pytań
+    // Bierzemy maksymalnie 20 pytań z przefiltrowanej puli
+    let sessionIndices = filteredPool.slice(0, 20);
     currentSessionQuestions = sessionIndices.map(index => allQuestions[index]);
 
-    // Usuwamy wybrane pytania z głównej puli w localStorage
-    pool = pool.slice(sessionIndices.length);
+    // Usuwamy wylosowane pytania z głównej puli w localStorage
+    pool = pool.filter(index => !sessionIndices.includes(index));
     localStorage.setItem(quiz_name, JSON.stringify(pool));
 
     document.getElementById("start-screen").classList.add("hidden");
@@ -168,6 +210,5 @@ function showResult() {
     const percentage = Math.round((score / currentSessionQuestions.length) * 100);
     document.getElementById("score").innerText = `${score} / ${currentSessionQuestions.length} (${percentage}%)`;
 
-    // Zaktualizuj info o pozostałej puli w tle na ekranie startowym
     updatePoolInfo();
 }
