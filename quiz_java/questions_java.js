@@ -3166,7 +3166,7 @@ const allQuestions = [
             "pozwala obsługiwać wyjątki Java w klasie, która jest nią oznaczona",
             "pozwala obsługiwać wyjątki http w klasie, która jest nią oznaczona"
         ],
-        correct: 0
+        correct: 1
     },
     {
         question: "Przekazywanie fragmentu ścieżki jako danych do kontrolera zapewnia adnotacja:",
