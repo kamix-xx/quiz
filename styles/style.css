@@ -11,7 +11,33 @@
     --option-border: #e5e7eb;
     --option-hover: #eef2ff;
     --option-hover-border: #c7d2fe;
+    --button-bg: #6b7280;
+    --incorrect-color: #991b1b;
+    --correct-color: #065f46;
 }
+
+body.dark-mode {
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --success-feedback-bg: rgba(16, 185, 129, 0.2);
+    --success-text: #6ee7b7;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --danger-feedback-bg: rgba(239, 68, 68, 0.2);
+    --danger-text: #fca5a5;
+    --bg: #111827;
+    --card-bg: #1f2937;
+    --text: #f9fafb;
+    --text-muted: #bec4cf;
+    --option-bg: #374151;
+    --option-border: #4b5563;
+    --option-hover: #4b5563;
+    --option-hover-border: #6366f1;
+    --button-bg: #434141;
+    --incorrect-color: #ffffff;
+    --correct-color: #ffffff;
+}
+
 
 body {
     font-family: "Inter",
@@ -82,7 +108,7 @@ h1 {
 .progress-bar {
     height: 100%;
     background: var(--primary);
-    width: 0%;
+    width: 0;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -117,15 +143,15 @@ h1 {
 }
 
 .option.correct {
-    background: #ecfdf5;
+    background: rgba(0, 255, 135, 0.12);
     border-color: var(--success);
-    color: #065f46;
+    color: var(--correct-color)
 }
 
 .option.incorrect {
-    background: #fef2f2;
+    background: rgba(255, 0, 0, 0.07);
     border-color: var(--danger);
-    color: #991b1b;
+    color: var(--incorrect-color);
 }
 
 .btn {
@@ -174,14 +200,14 @@ h1 {
 }
 
 .feedback.correct {
-    background: #d1fae5;
+    background: rgba(0, 255, 135, 0.12);
     color: #065f46;
     display: block;
 }
 
 .feedback.incorrect {
-    background: #fee2e2;
-    color: #991b1b;
+    background: rgba(255, 0, 0, 0.1);
+    color: var(--incorrect-color);
     display: block;
 }
 
