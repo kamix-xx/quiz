@@ -1,4 +1,15 @@
-document.getElementById("total-q-count").innerText = allQuestions.length;
+// Normalizacja bazy pytań: obsługa zarówno nowej struktury grup (name + questions), jak i starej płaskiej tablicy
+const flatQuestions = allQuestions.flatMap(item => {
+    if (Array.isArray(item.questions)) {
+        return item.questions.map(q => ({
+            ...q,
+            category: item.name
+        }));
+    }
+    return item;
+});
+
+document.getElementById("total-q-count").innerText = flatQuestions.length;
 let quiz_name = document.getElementsByName("quiz-name")[0].id;
 const wrong_pool_key = `${quiz_name}_wrong`;
 
@@ -46,7 +57,7 @@ function removeWrongQuestion(originalIndex) {
 function getFilteredWrongPool() {
     const wrongPool = getWrongPool();
     if (selectedCategory === "ALL") return wrongPool;
-    return wrongPool.filter(index => allQuestions[index] && allQuestions[index].category === selectedCategory);
+    return wrongPool.filter(index => flatQuestions[index] && flatQuestions[index].category === selectedCategory);
 }
 
 // --- KATEGORIE I GŁÓWNA PULA ---
@@ -55,8 +66,11 @@ function renderCategoryButtons() {
     const container = document.getElementById("category-buttons");
     if (!container) return;
 
-    const categories = ["ALL", ...new Set(allQuestions.map(q => q.category).filter(Boolean))];
+    const categories = ["ALL", ...new Set(flatQuestions.map(q => q.category).filter(Boolean))];
     container.innerHTML = "";
+
+    // Jeśli nie ma żadnych kategorii (stara baza bez kategorii), nie wyświetlamy przycisków
+    if (categories.length <= 1) return;
 
     categories.forEach(cat => {
         const btn = document.createElement("button");
@@ -82,11 +96,13 @@ function renderCategoryButtons() {
 function getQuestionPool() {
     let pool = localStorage.getItem(quiz_name);
     if (!pool) {
-        let indices = Array.from({length: allQuestions.length}, (_, i) => i);
+        let indices = Array.from({length: flatQuestions.length}, (_, i) => i);
         pool = shuffle(indices);
         localStorage.setItem(quiz_name, JSON.stringify(pool));
     } else {
         pool = JSON.parse(pool);
+        // Zabezpieczenie na wypadek zmiany liczby pytań w pliku JS
+        pool = pool.filter(index => index < flatQuestions.length);
     }
     return pool;
 }
@@ -94,7 +110,7 @@ function getQuestionPool() {
 function getFilteredPool() {
     const pool = getQuestionPool();
     if (selectedCategory === "ALL") return pool;
-    return pool.filter(index => allQuestions[index].category === selectedCategory);
+    return pool.filter(index => flatQuestions[index] && flatQuestions[index].category === selectedCategory);
 }
 
 function updatePoolInfo() {
@@ -151,7 +167,7 @@ function startQuiz() {
         let filteredPool = getFilteredPool();
 
         if (filteredPool.length === 0) {
-            const categoryIndices = allQuestions
+            const categoryIndices = flatQuestions
                 .map((q, i) => ({q, i}))
                 .filter(item => selectedCategory === "ALL" || item.q.category === selectedCategory)
                 .map(item => item.i);
@@ -169,9 +185,9 @@ function startQuiz() {
         localStorage.setItem(quiz_name, JSON.stringify(pool));
     }
 
-    // Zapisujemy pytania wraz z ich oryginalnym indeksem z allQuestions
+    // Zapisujemy pytania wraz z ich oryginalnym indeksem z flatQuestions
     currentSessionQuestions = sessionIndices.map(index => ({
-        ...allQuestions[index],
+        ...flatQuestions[index],
         originalIndex: index
     }));
 

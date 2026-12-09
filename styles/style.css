@@ -201,7 +201,7 @@ h1 {
 
 .feedback.correct {
     background: rgba(0, 255, 135, 0.12);
-    color: #065f46;
+    color: var(--correct-color);
     display: block;
 }
 
