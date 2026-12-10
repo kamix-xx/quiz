@@ -80,8 +80,8 @@ function renderCategoryButtons() {
         btn.style.border = "2px solid var(--primary)";
         btn.style.cursor = "pointer";
         btn.style.fontWeight = "600";
-        btn.style.backgroundColor = selectedCategory === cat ? "var(--primary)" : "#fff";
-        btn.style.color = selectedCategory === cat ? "#fff" : "var(--primary)";
+        btn.style.backgroundColor = selectedCategory === cat ? "var(--primary)" : "var(--option-bg)";
+        btn.style.color = selectedCategory === cat ? "#fff" : "var(--text)";
 
         btn.addEventListener("click", () => {
             selectedCategory = cat;

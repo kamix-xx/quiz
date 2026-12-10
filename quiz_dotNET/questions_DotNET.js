@@ -1,6 +1,6 @@
 const allQuestions = [
     {
-        name: "Pytania z poprzednich testów",
+        name: "💀 BAZA HERE 💀",
         questions: [
             {
                 question: "Klasy oznaczone jako internal:",
